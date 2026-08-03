@@ -1,14 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { Minus, Plus, Trash2, X } from "lucide-react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import {
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  X,
+} from "lucide-react";
 
 import { useCart } from "@/components/cart/CartContext";
 
 export default function CartDrawer() {
+  const router = useRouter();
+
   const {
     items,
     isCartOpen,
+    totalItems,
     totalPrice,
     closeCart,
     increaseQuantity,
@@ -17,29 +28,62 @@ export default function CartDrawer() {
     clearCart,
   } = useCart();
 
-  if (!isCartOpen) {
-    return null;
+  useEffect(() => {
+    document.body.style.overflow = isCartOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isCartOpen]);
+
+  function goToCheckout() {
+    closeCart();
+    router.push("/checkout");
   }
 
   return (
-    <>
+    <div
+      className={`fixed inset-0 z-[70] transition ${
+        isCartOpen
+          ? "pointer-events-auto visible"
+          : "pointer-events-none invisible"
+      }`}
+      aria-hidden={!isCartOpen}
+    >
       <button
         type="button"
         aria-label="Cerrar carrito"
         onClick={closeCart}
-        className="fixed inset-0 z-[70] bg-black/40"
+        className={`absolute inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity duration-300 ${
+          isCartOpen ? "opacity-100" : "opacity-0"
+        }`}
       />
 
-      <aside className="fixed right-0 top-0 z-[80] flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      <aside
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${
+          isCartOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carrito de compras"
+      >
         <div className="flex items-center justify-between border-b px-6 py-5">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-gray-500">
               EXYN SPORTSWEAR
             </p>
 
-            <h2 className="mt-1 text-2xl font-black">
-              Tu carrito
-            </h2>
+            <div className="mt-1 flex items-center gap-3">
+              <h2 className="text-2xl font-black">
+                Tu carrito
+              </h2>
+
+              {totalItems > 0 && (
+                <span className="rounded-full bg-black px-3 py-1 text-xs font-bold text-white">
+                  {totalItems}
+                </span>
+              )}
+            </div>
           </div>
 
           <button
@@ -54,18 +98,22 @@ export default function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-            <p className="text-2xl font-bold">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
+              <ShoppingBag size={34} />
+            </div>
+
+            <p className="mt-6 text-2xl font-black">
               Tu carrito está vacío
             </p>
 
-            <p className="mt-3 text-gray-500">
-              Elegí un producto y agregalo para comenzar tu compra.
+            <p className="mt-3 max-w-xs leading-7 text-gray-500">
+              Explorá nuestros productos y elegí el modelo que más te guste.
             </p>
 
             <button
               type="button"
               onClick={closeCart}
-              className="mt-8 rounded-xl bg-black px-6 py-3 font-semibold text-white transition hover:bg-gray-800"
+              className="mt-8 rounded-xl bg-black px-7 py-3 font-semibold text-white transition hover:bg-gray-800"
             >
               Seguir comprando
             </button>
@@ -76,7 +124,7 @@ export default function CartDrawer() {
               {items.map((item) => (
                 <article
                   key={`${item.id}-${item.size}`}
-                  className="flex gap-4 border-b pb-6"
+                  className="flex gap-4 border-b border-gray-200 pb-6"
                 >
                   <div className="relative h-28 w-24 flex-none overflow-hidden rounded-2xl bg-gray-100">
                     <Image
@@ -106,13 +154,13 @@ export default function CartDrawer() {
                           removeFromCart(item.id, item.size)
                         }
                         aria-label={`Eliminar ${item.name}`}
-                        className="text-gray-400 transition hover:text-black"
+                        className="rounded-full p-2 text-gray-400 transition hover:bg-gray-100 hover:text-black"
                       >
-                        <Trash2 size={19} />
+                        <Trash2 size={18} />
                       </button>
                     </div>
 
-                    <p className="mt-3 font-black">
+                    <p className="mt-3 text-lg font-black">
                       ${item.price.toLocaleString("es-AR")}
                     </p>
 
@@ -122,7 +170,7 @@ export default function CartDrawer() {
                         onClick={() =>
                           decreaseQuantity(item.id, item.size)
                         }
-                        className="rounded-lg border p-2 transition hover:bg-gray-100"
+                        className="rounded-lg border border-gray-300 p-2 transition hover:border-black hover:bg-gray-100"
                         aria-label="Disminuir cantidad"
                       >
                         <Minus size={16} />
@@ -137,7 +185,7 @@ export default function CartDrawer() {
                         onClick={() =>
                           increaseQuantity(item.id, item.size)
                         }
-                        className="rounded-lg border p-2 transition hover:bg-gray-100"
+                        className="rounded-lg border border-gray-300 p-2 transition hover:border-black hover:bg-gray-100"
                         aria-label="Aumentar cantidad"
                       >
                         <Plus size={16} />
@@ -148,10 +196,10 @@ export default function CartDrawer() {
               ))}
             </div>
 
-            <div className="border-t px-6 py-6">
-              <div className="flex items-center justify-between text-lg">
-                <span className="font-semibold">
-                  Total
+            <div className="border-t bg-white px-6 py-6">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-gray-600">
+                  Subtotal
                 </span>
 
                 <span className="text-2xl font-black">
@@ -159,8 +207,13 @@ export default function CartDrawer() {
                 </span>
               </div>
 
+              <p className="mt-2 text-sm text-gray-500">
+                El costo de envío se calculará al finalizar la compra.
+              </p>
+
               <button
                 type="button"
+                onClick={goToCheckout}
                 className="mt-6 w-full rounded-2xl bg-black py-4 font-bold text-white transition hover:bg-gray-800"
               >
                 Finalizar compra
@@ -177,6 +230,6 @@ export default function CartDrawer() {
           </>
         )}
       </aside>
-    </>
+    </div>
   );
 }
