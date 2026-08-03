@@ -1,22 +1,94 @@
-export default function Header() {
-  return (
-    <header className="w-full border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        <h1 className="text-3xl font-black tracking-[0.35em]">
-          EXYN
-        </h1>
+"use client";
 
-        <nav className="hidden gap-10 font-medium md:flex">
-          <a href="#">Inicio</a>
-          <a href="#">Camisetas</a>
-          <a href="#">Shorts</a>
-          <a href="#">Buzos</a>
+import Link from "next/link";
+import {
+  Heart,
+  Search,
+  ShoppingCart,
+} from "lucide-react";
+
+import { useCart } from "@/components/cart/CartContext";
+
+export default function Header() {
+  const { totalItems, openCart } = useCart();
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <Link href="/">
+          <h1 className="cursor-pointer text-3xl font-black tracking-[0.35em] transition hover:opacity-70">
+            EXYN
+          </h1>
+        </Link>
+
+        <nav className="hidden items-center gap-10 text-sm font-semibold uppercase tracking-wide md:flex">
+          <Link
+            href="/"
+            className="transition hover:text-gray-500"
+          >
+            Inicio
+          </Link>
+
+          <Link
+            href="/camisetas"
+            className="transition hover:text-gray-500"
+          >
+            Camisetas
+          </Link>
+
+          <Link
+            href="/shorts"
+            className="transition hover:text-gray-500"
+          >
+            Shorts
+          </Link>
+
+          <Link
+            href="/buzos"
+            className="transition hover:text-gray-500"
+          >
+            Buzos
+          </Link>
+
+          <Link
+            href="/contacto"
+            className="transition hover:text-gray-500"
+          >
+            Contacto
+          </Link>
         </nav>
 
-        <div className="flex items-center gap-4">
-          <button className="text-xl">🔍</button>
-          <button className="text-xl">❤️</button>
-          <button className="text-xl">🛒</button>
+        <div className="flex items-center gap-5">
+          <button
+            type="button"
+            aria-label="Buscar"
+            className="transition hover:scale-110"
+          >
+            <Search size={22} />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Favoritos"
+            className="transition hover:scale-110"
+          >
+            <Heart size={22} />
+          </button>
+
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label="Abrir carrito"
+            className="relative transition hover:scale-110"
+          >
+            <ShoppingCart size={22} />
+
+            {totalItems > 0 && (
+              <span className="absolute -right-3 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-xs font-bold text-white">
+                {totalItems}
+              </span>
+            )}
+          </button>
         </div>
       </div>
     </header>
