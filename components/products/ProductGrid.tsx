@@ -32,7 +32,7 @@ export default function ProductGrid({ products }: ProductGridProps) {
                   </span>
                 </div>
 
-                <Link href={`/producto/${product.id}`}>
+                <Link href={`/producto/${product.slug}`}>
                   <div className="flex justify-center px-6">
                     <Image
                       src={product.image}
@@ -49,7 +49,7 @@ export default function ProductGrid({ products }: ProductGridProps) {
                     {product.category}
                   </p>
 
-                  <Link href={`/producto/${product.id}`}>
+                  <Link href={`/producto/${product.slug}`}>
                     <h3 className="mt-2 text-2xl font-bold transition hover:text-gray-500">
                       {product.name}
                     </h3>
@@ -66,7 +66,7 @@ export default function ProductGrid({ products }: ProductGridProps) {
                   </p>
 
                   <Link
-                    href={`/producto/${product.id}`}
+                    href={`/producto/${product.slug}`}
                     className="mt-6 flex w-full items-center justify-center rounded-xl bg-black py-3 font-semibold text-white transition hover:bg-gray-800"
                   >
                     Ver producto

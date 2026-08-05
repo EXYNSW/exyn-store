@@ -1,101 +1,85 @@
-export const products = [
+import type { Product } from "@/types/product";
+
+export const products: Product[] = [
   {
     id: 1,
-    name: "Argentina 2026",
+    slug: "argentina-home-2024-sin-dorsal",
+    name: "Argentina Home 2024 - Sin dorsal",
+
     category: "camisetas",
 
+    team: "Argentina",
+    league: "Selecciones",
+    brand: "Adidas",
+    version: "Jugador",
+    season: "2024",
+
     price: 39999,
+    stock: 8,
+    sizes: ["S", "M", "L", "XL", "XXL"],
 
     image: "/images/hero-argentina.jpeg",
-
-    badge: "Nuevo",
-
-    stock: 8,
+    images: ["/images/hero-argentina.jpeg"],
 
     description:
-      "Camiseta versión jugador confeccionada con materiales premium. Excelente calidad, costuras reforzadas y tela respirable.",
+      "Camiseta Argentina Home 2024 versión jugador, confeccionada con tela liviana y respirable. Incluye escudo AFA termosellado, parche FIFA Campeón y terminaciones premium.",
 
-    sizes: ["S", "M", "L", "XL"],
+    specs: {
+      technology: "HEAT.RDY",
+      shield: "Termosellado",
+      fifaPatch: true,
+      fit: "Slim Fit",
+      material: "Poliéster premium",
+    },
 
+    badge: "Nuevo",
     featured: true,
+    isNew: true,
+    bestSeller: true,
+    isActive: true,
 
-    rating: 5,
-
-    reviews: 18,
+    rating: 0,
+    reviews: 0,
   },
 
   {
     id: 2,
-    name: "Próximamente",
+    slug: "argentina-home-2024-con-dorsal",
+    name: "Argentina Home 2024 - Con dorsal",
+
     category: "camisetas",
 
-    price: null,
+    team: "Argentina",
+    league: "Selecciones",
+    brand: "Adidas",
+    version: "Jugador",
+    season: "2024",
+
+    price: 39999,
+    stock: 8,
+    sizes: ["S", "M", "L", "XL", "XXL"],
 
     image: "/images/hero-argentina.jpeg",
-
-    badge: "Próximo",
-
-    stock: 0,
+    images: ["/images/hero-argentina.jpeg"],
 
     description:
-      "Muy pronto disponible en EXYN Sportswear.",
+      "Camiseta Argentina Home 2024 versión jugador con dorsal. Confeccionada con tela liviana y respirable, escudo AFA termosellado, parche FIFA Campeón y terminaciones premium.",
 
-    sizes: [],
+    specs: {
+      technology: "HEAT.RDY",
+      shield: "Termosellado",
+      fifaPatch: true,
+      fit: "Slim Fit",
+      material: "Poliéster premium",
+    },
 
-    featured: false,
-
-    rating: 0,
-
-    reviews: 0,
-  },
-
-  {
-    id: 3,
-    name: "Próximamente",
-    category: "camisetas",
-
-    price: null,
-
-    image: "/images/hero-argentina.jpeg",
-
-    badge: "Próximo",
-
-    stock: 0,
-
-    description:
-      "Muy pronto disponible en EXYN Sportswear.",
-
-    sizes: [],
-
-    featured: false,
+    badge: "Nuevo",
+    featured: true,
+    isNew: true,
+    bestSeller: false,
+    isActive: true,
 
     rating: 0,
-
-    reviews: 0,
-  },
-
-  {
-    id: 4,
-    name: "Próximamente",
-    category: "camisetas",
-
-    price: null,
-
-    image: "/images/hero-argentina.jpeg",
-
-    badge: "Próximo",
-
-    stock: 0,
-
-    description:
-      "Muy pronto disponible en EXYN Sportswear.",
-
-    sizes: [],
-
-    featured: false,
-
-    rating: 0,
-
     reviews: 0,
   },
 ];

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import SectionTitle from "@/components/ui/SectionTitle";
+
 const categories = [
   {
     name: "Camisetas",
@@ -20,21 +22,15 @@ export default function Categories() {
   return (
     <section className="bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-14 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-500">
-            EXPLORÁ
-          </p>
 
-          <h2 className="mt-3 text-4xl font-black">
-            Comprá por categoría
-          </h2>
+        <SectionTitle
+          eyebrow="EXPLORÁ"
+          title="Comprá por categoría"
+          description="Encontrá fácilmente lo que buscás."
+          align="center"
+        />
 
-          <p className="mt-4 text-gray-600">
-            Encontrá fácilmente lo que buscás.
-          </p>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="mt-14 grid gap-8 md:grid-cols-3">
           {categories.map((category) => (
             <Link
               key={category.name}
@@ -50,9 +46,9 @@ export default function Categories() {
                   className="pointer-events-none object-cover transition duration-500 group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-black/35 transition group-hover:bg-black/20 pointer-events-none" />
+                <div className="pointer-events-none absolute inset-0 bg-black/35 transition group-hover:bg-black/20" />
 
-                <div className="absolute bottom-8 left-8 pointer-events-none">
+                <div className="pointer-events-none absolute bottom-8 left-8">
                   <h3 className="text-3xl font-black text-white">
                     {category.name}
                   </h3>
@@ -65,6 +61,7 @@ export default function Categories() {
             </Link>
           ))}
         </div>
+
       </div>
     </section>
   );

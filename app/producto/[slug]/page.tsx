@@ -1,22 +1,23 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { products } from "@/components/data/products";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import ProductActions from "@/components/product/ProductActions";
+import ProductGallery from "@/components/product/ProductGallery";
+import { formatPrice } from "@/lib/formatPrice";
 
 type Props = {
   params: Promise<{
-    id: string;
+    slug: string;
   }>;
 };
 
 export default async function ProductPage({ params }: Props) {
-  const { id } = await params;
+  const { slug } = await params;
 
   const product = products.find(
-    (item) => item.id === Number(id)
+    (item) => item.slug === slug
   );
 
   if (!product) {
@@ -29,23 +30,25 @@ export default async function ProductPage({ params }: Props) {
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-16">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Imagen */}
-          <div className="sticky top-28 rounded-3xl bg-gray-100 p-6 sm:p-10">
-            <Image
-              src={product.image}
-              alt={product.name}
-              width={600}
-              height={720}
-              className="mx-auto h-auto w-full max-w-[560px] object-contain"
-              priority
+          <div className="lg:sticky lg:top-28">
+            <ProductGallery
+              images={product.images}
+              name={product.name}
             />
           </div>
 
-          {/* Información */}
           <section>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-500">
               EXYN SPORTSWEAR
             </p>
+
+            {(product.league || product.brand) && (
+              <p className="mt-4 text-sm font-semibold text-gray-500">
+                {[product.league, product.brand]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
 
             <div className="mt-6">
               <span
@@ -76,9 +79,7 @@ export default async function ProductPage({ params }: Props) {
             )}
 
             <p className="mt-7 text-4xl font-black">
-              {product.price !== null
-                ? `$${product.price.toLocaleString("es-AR")}`
-                : "Próximamente"}
+              {formatPrice(product.price)}
             </p>
 
             <p className="mt-6 max-w-xl leading-8 text-gray-600">
